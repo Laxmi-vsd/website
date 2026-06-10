@@ -1,0 +1,237 @@
+# =============================================================================
+# mkdocs.yml — Personal VLSI/Physical Design Portfolio
+# Author : Laxmidhar Barik
+# Site   : https://Blaxmidhar.github.io/
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# SITE METADATA
+# -----------------------------------------------------------------------------
+site_name: Laxmidhar Barik
+site_url: https://Blaxmidhar.github.io/
+site_author: Laxmidhar Barik
+site_description: >-
+  Personal portfolio of Laxmidhar Barik — PhD Scholar at IIT Bhubaneswar.
+  M.Tech VLSI Design & Embedded Systems (CGPA 9.3) from NIT Raipur.
+  Specialising in RTL Design, Hardware Verification (SystemVerilog/UVM),
+  Analog IC Design (Cadence Virtuoso), and Open-Source EDA tools.
+  GATE 2023 qualified (AIR 3193).
+
+# -----------------------------------------------------------------------------
+# REPOSITORY  (links the GitHub icon in the header)
+# -----------------------------------------------------------------------------
+repo_name: Blaxmidhar
+repo_url: https://github.com/Blaxmidhar
+
+# -----------------------------------------------------------------------------
+# COPYRIGHT FOOTER
+# -----------------------------------------------------------------------------
+copyright: >-
+  &copy; 2025 Laxmidhar Barik &nbsp;|&nbsp;
+  NIT Raipur, Chhattisgarh &nbsp;|&nbsp;
+  <a href="mailto:lbarik.mtech2023@nitrr.ac.in">lbarik.mtech2023@nitrr.ac.in</a> &nbsp;|&nbsp;
+  <a href="tel:+919937876586">+91-9937876586</a>
+
+# -----------------------------------------------------------------------------
+# THEME — Material for MkDocs
+# Semiconductor-inspired: deep navy primary + cyan accent (silicon wafer palette)
+# -----------------------------------------------------------------------------
+theme:
+  name: material
+  logo: assets/images/avatar.png          # replace with your photo/logo
+  favicon: assets/images/favicon.png      # replace with your favicon
+
+  font:
+    text: IBM Plex Sans      # clean, modern — same as original template
+    code: IBM Plex Mono      # monospace for Verilog/code blocks
+
+  # ---- Colour Palette -------------------------------------------------------
+  palette:
+    # Light Mode — deep navy + cyan (PCB / silicon wafer aesthetic)
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Dark Mode — pitch black + cyan (oscilloscope / dark lab aesthetic)
+    - scheme: slate
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  # ---- Features -------------------------------------------------------------
+  features:
+    # Navigation
+    - navigation.top              # "back to top" button
+    - navigation.tabs             # top-level sections as tabs
+    - navigation.tabs.sticky      # tabs stay visible while scrolling
+    - navigation.sections         # expand sub-sections in sidebar
+    - navigation.expand           # auto-expand active section
+    - navigation.indexes          # section index pages (overview pages)
+    - navigation.footer           # prev/next page links in footer
+
+    # Search
+    - search.suggest              # autocomplete suggestions
+    - search.highlight            # highlight search terms on page
+    - search.share                # shareable search link
+
+    # Content
+    - content.code.copy           # one-click copy for code blocks
+    - content.code.annotate       # annotate code lines
+    - content.tabs.link           # sync content tabs across page
+    - content.tooltips            # inline tooltips
+
+    # Header
+    - header.autohide             # hide header on scroll down
+
+# -----------------------------------------------------------------------------
+# SOCIAL / EXTRA LINKS  (appear in footer)
+# -----------------------------------------------------------------------------
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Blaxmidhar
+      name: GitHub — Blaxmidhar
+
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/laxmidhar-barik
+      name: LinkedIn — Laxmidhar Barik
+
+    - icon: fontawesome/solid/envelope
+      link: mailto:lbarik.mtech2023@nitrr.ac.in
+      name: Email
+
+    - icon: fontawesome/brands/google
+      link: https://scholar.google.com/citations?user=Laxmidhar-Barik
+      name: Google Scholar
+
+  # SEO / analytics helpers
+  generator: false   # hide "Made with Material for MkDocs" in footer
+
+  # Open Graph / Twitter card metadata
+  meta:
+    - property: og:type
+      content: website
+    - property: og:title
+      content: Laxmidhar Barik | VLSI & Physical Design Portfolio
+    - property: og:description
+      content: >-
+        PhD Scholar at IIT Bhubaneswar. M.Tech VLSI Design (9.3) from NIT Raipur.
+        RTL Design, SV/UVM Verification, Analog IC, and Open-Source EDA.
+    - property: og:image
+      content: assets/images/avatar.png
+    - name: twitter:card
+      content: summary_large_image
+
+# -----------------------------------------------------------------------------
+# PLUGINS
+# -----------------------------------------------------------------------------
+plugins:
+  - search:                        # built-in full-text search
+      lang: en
+  - minify:                        # minify HTML/CSS/JS for faster loads
+      minify_html: true
+
+# -----------------------------------------------------------------------------
+# NAVIGATION MENU
+# -----------------------------------------------------------------------------
+nav:
+  - Home: index.md
+
+  - About Me: about.md
+
+  - Education: education.md
+
+  - Skills: skills.md
+
+  - Projects:
+      - Overview: projects/index.md
+      - RTL Design Projects: projects/rtl-design.md
+      - Hardware Verification (SV/UVM): projects/verification.md
+      - Analog IC Design: projects/analog-ic.md
+      - Open-Source EDA: projects/open-source-eda.md
+
+  - Research & Publications: publications.md
+
+  - Experience: experience.md
+
+  - Certifications: certifications.md
+
+  - Achievements: achievements.md
+
+  - Resume: resume.md
+
+  - Contact: contact.md
+
+# -----------------------------------------------------------------------------
+# MARKDOWN EXTENSIONS
+# -----------------------------------------------------------------------------
+markdown_extensions:
+  # ----- Core formatting -----
+  - attr_list               # add HTML attributes to elements {.class #id}
+  - md_in_html              # use Markdown inside raw HTML blocks
+  - tables                  # GFM-style tables
+  - footnotes               # academic footnote references [^1]
+  - def_list                # definition lists (term : definition)
+  - abbr                    # abbreviations (hover tooltip)
+
+  # ----- Admonitions & collapsibles -----
+  - admonition              # !!! note / warning / tip / etc.
+  - pymdownx.details        # ??? collapsible admonitions
+
+  # ----- Code blocks -----
+  - pymdownx.highlight:
+      anchor_linenums: true         # link to specific line numbers
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite            # `code`{.python} inline syntax highlight
+  - pymdownx.superfences:            # fenced code + Mermaid diagrams
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+  # ----- Math (LaTeX) -----
+  - pymdownx.arithmatex:
+      generic: true                  # renders with MathJax
+
+  # ----- Task lists -----
+  - pymdownx.tasklist:
+      custom_checkbox: true          # styled ✓/✗ checkboxes
+
+  # ----- Text formatting -----
+  - pymdownx.critic               # track changes {++add++} {--del--}
+  - pymdownx.caret                # superscript H^2^O
+  - pymdownx.keys                 # keyboard keys ++ctrl+c++
+  - pymdownx.mark                 # ==highlight==
+  - pymdownx.tilde                # ~~strikethrough~~
+
+  # ----- Emoji & icons -----
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+  # ----- Smart typography -----
+  - pymdownx.smartsymbols          # (tm) → ™   (c) → ©
+
+  # ----- Table of contents -----
+  - toc:
+      permalink: true              # § anchor links on every heading
+      toc_depth: 3
+
+# -----------------------------------------------------------------------------
+# EXTRA JAVASCRIPT  (MathJax for LaTeX rendering)
+# -----------------------------------------------------------------------------
+extra_javascript:
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# -----------------------------------------------------------------------------
+# EXTRA CSS  (optional — place custom overrides in docs/assets/css/custom.css)
+# -----------------------------------------------------------------------------
+extra_css:
+  - assets/css/custom.css
